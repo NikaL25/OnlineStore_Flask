@@ -1,37 +1,79 @@
 {% extends 'base.html' %}
 
-{% block title %} Home {% endblock %}
-
+{% block title %}My Profile{% endblock %}
 
 {% block body %}
 
 <div class="container my-5">
-    <div class="row">
-        <h3 style="color: white;">Welcome <span class="text-capitalize">{{ customer.username }}</span></h3>
-
-        <div class="col-sm-2 border-end" style="margin-top: 20px;">
-        
-            <ul class="list-unstyled">
-                <li class="d-grid"><a href="#" class="btn btn-primary">Profile</a></li>
-                <li class="d-grid"><a href="/change-password/{{ customer.id }}" class="btn btn-primary" style="margin-top: 5px;">Change Password</a></li>
-
-            </ul>
-        
+    <div class="row g-4">
+        <div class="col-md-4 col-lg-3">
+            <div class="surface-card">
+                <div class="text-center mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary text-white fw-bold fs-3 mb-2" style="width: 64px; height: 64px;">
+                        {{ customer.username[0] | upper if customer.username else 'U' }}
+                    </div>
+                    <h5 class="fw-bold mb-0 text-capitalize">{{ customer.username }}</h5>
+                    <div class="text-muted small">{{ customer.email }}</div>
+                </div>
+                <hr>
+                <ul class="list-unstyled d-grid gap-2 mb-0">
+                    <li>
+                        <a href="/profile/{{ customer.id }}" class="btn btn-primary w-100 text-start">
+                            <i class="bi bi-person me-2"></i>Profile Overview
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/change-password/{{ customer.id }}" class="btn btn-outline-secondary w-100 text-start">
+                            <i class="bi bi-key me-2"></i>Change Password
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="btn btn-outline-secondary w-100 text-start">
+                            <i class="bi bi-box-seam me-2"></i>My Orders
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
 
-        <div class="col-sm-5 offset-sm-1" style="background-color: white; border-radius: 18px; margin-top: 20px;">
-            <div class="row">
+        <div class="col-md-8 col-lg-9">
+            <div class="surface-card">
+                <h3 class="fw-bold mb-1">Welcome, <span class="text-capitalize text-primary">{{ customer.username }}</span></h3>
+                <p class="text-muted small mb-4">Manage your personal account information and security settings</p>
 
-                <div class="col-sm-8">
-                    <div class="card m-2">
-
-                        <h3>{{ customer.username }}</h3>
-                        <p>Email: {{ customer.email }}</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="text-muted small fw-semibold mb-1">Username</div>
+                            <div class="fw-bold fs-5">{{ customer.username }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="text-muted small fw-semibold mb-1">Email Address</div>
+                            <div class="fw-bold fs-5">{{ customer.email }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="text-muted small fw-semibold mb-1">Account Role</div>
+                            <div class="fw-bold">
+                                {% if customer.id == 1 %}
+                                    <span class="badge bg-primary">Store Administrator</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Verified Customer</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="text-muted small fw-semibold mb-1">Member Since</div>
+                            <div class="fw-semibold">{{ customer.date_joined.strftime('%Y-%m-%d') if customer.date_joined else 'Active' }}</div>
+                        </div>
                     </div>
                 </div>
-
             </div>
-        
         </div>
     </div>
 </div>

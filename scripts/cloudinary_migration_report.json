@@ -1,0 +1,73 @@
+{
+  "cloudinary_configured": true,
+  "dry_run": false,
+  "total_local_files": 3,
+  "total_products": 5,
+  "file_mapping": {
+    "61Z79js8OhL._AC_SL1000_.jpg": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075414/flask_shopper/products/61Z79js8OhL._AC_SL1000_.jpg",
+    "Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.png": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075416/flask_shopper/products/Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.webp",
+    "TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.png": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075417/flask_shopper/products/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.webp"
+  },
+  "successful_uploads": [
+    {
+      "file": "61Z79js8OhL._AC_SL1000_.jpg",
+      "public_id": "flask_shopper/products/61Z79js8OhL._AC_SL1000_",
+      "secure_url": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075414/flask_shopper/products/61Z79js8OhL._AC_SL1000_.jpg",
+      "bytes": 80752,
+      "format": "jpg"
+    },
+    {
+      "file": "Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.png",
+      "public_id": "flask_shopper/products/Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1",
+      "secure_url": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075416/flask_shopper/products/Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.webp",
+      "bytes": 18650,
+      "format": "webp"
+    },
+    {
+      "file": "TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.png",
+      "public_id": "flask_shopper/products/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8",
+      "secure_url": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075417/flask_shopper/products/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.webp",
+      "bytes": 6956,
+      "format": "webp"
+    }
+  ],
+  "skipped_already_migrated": [],
+  "failed_uploads": [],
+  "product_updates": [
+    {
+      "product_id": 1,
+      "product_name": "Samsung Galaxy S23 Ultra",
+      "old_picture": "/media/Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.png",
+      "new_picture": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075416/flask_shopper/products/Samsung-Galaxy-S23-Ultra-256GB-Unlocked-Lavender-1.webp",
+      "status": "updated_to_cloudinary"
+    },
+    {
+      "product_id": 2,
+      "product_name": "Iphone 16",
+      "old_picture": "/media/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.png",
+      "new_picture": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075417/flask_shopper/products/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.webp",
+      "status": "updated_to_cloudinary"
+    },
+    {
+      "product_id": 3,
+      "product_name": "Iphone 16",
+      "old_picture": "/media/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.png",
+      "new_picture": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075417/flask_shopper/products/TELEMMGLPICT000395572597_17273448146510_trans_NvBQzQNjv4BqqVzuuqpFlyLIwiB6NTmJwfSVWeZ_vEN7c6bHu2jJnT8.webp",
+      "status": "updated_to_cloudinary"
+    },
+    {
+      "product_id": 4,
+      "product_name": "Huawei P30 ",
+      "old_picture": "/media/61Z79js8OhL._AC_SL1000_.jpg",
+      "new_picture": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075414/flask_shopper/products/61Z79js8OhL._AC_SL1000_.jpg",
+      "status": "updated_to_cloudinary"
+    },
+    {
+      "product_id": 5,
+      "product_name": "Samsung Galaxy S23 Ultra",
+      "old_picture": "/media/61Z79js8OhL._AC_SL1000_.jpg",
+      "new_picture": "https://res.cloudinary.com/uhzieykm/image/upload/v1796075414/flask_shopper/products/61Z79js8OhL._AC_SL1000_.jpg",
+      "status": "updated_to_cloudinary"
+    }
+  ]
+}

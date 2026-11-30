@@ -1,0 +1,29 @@
+{
+  "source_counts": {
+    "customer": 3,
+    "product": 5,
+    "cart": 0,
+    "order": 8
+  },
+  "target_counts": {
+    "customer": 3,
+    "product": 5,
+    "cart": 0,
+    "order": 8
+  },
+  "id_preserved": {
+    "customer": true,
+    "product": true,
+    "cart": true,
+    "order": true
+  },
+  "password_hashes_preserved": true,
+  "foreign_keys_valid": true,
+  "sequence_values": {
+    "customer": 3,
+    "product": 5,
+    "cart": 1,
+    "order": 8
+  },
+  "auto_increment_test_passed": true
+}

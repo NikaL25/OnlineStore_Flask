@@ -1,59 +1,90 @@
 {% extends 'base.html' %}
 
-{% block title %} Shop Items {% endblock %}
-
+{% block title %}Admin — Manage Products{% endblock %}
 
 {% block body %}
 
-{% if items | length < 1 %}
-<h3 style="color: white;">No Shop Items </h3>
+<div class="container my-5">
+    <div class="section-header mb-4">
+        <div>
+            <h1 class="page-heading mb-1">Product Inventory</h1>
+            <p class="text-muted small mb-0">Manage catalog items, pricing, stock levels, and flash sales</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/add-shop-items" class="btn btn-success fw-bold rounded-pill px-4">
+                <i class="fas fa-plus-circle me-1"></i> Add Product
+            </a>
+            <a href="/view-orders" class="btn btn-outline-primary fw-semibold rounded-pill px-4">
+                <i class="bi bi-receipt me-1"></i> View Orders
+            </a>
+        </div>
+    </div>
 
-{% else %}
-
-<table class="table table-dark table-hover">
-    <thead>
-        <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Date Added</th>
-            <th scope="col">Product Name</th>
-            <th scope="col">Previous Price</th>
-            <th scope="col">Current Price</th>
-            <th scope="col">In Stock</th>
-            <th scope="col">Product Picture</th>
-            <th scope="col">Flash Sale</th>
-            <th scope="col">Action</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for item in items %}
-
-        <tr>
-            <th scope="row">{{ item.id }}</th>
-            <td>{{ item.date_added }}</td>
-            <td>{{ item.product_name }}</td>
-            <td>{{ item.previous_price }}</td>
-            <td>{{ item.current_price }}</td>
-            <td>{{ item.in_stock }}</td>
-            <td><img src="{{ item.product_picture }}" alt="" style="height: 50px; width: 50px; border-radius: 2px;"></td>
-            <td>{{ item.flash_sale }}</td>
-
-
-            <td>
-                <a href="/update-item/{{ item.id }}">Update</a>
-                <br>
-                <a href="/delete-item/{{ item.id }}">Delete</a>
-            </td>
-
-        </tr>
-
-
-        {% endfor %}
-    </tbody>
-</table>
-
-
-{% endif %}
-
+    {% if items | length < 1 %}
+    <div class="surface-card text-center py-5">
+        <h3 class="fw-bold mb-2">No Shop Items</h3>
+        <p class="text-muted mb-4">Add your first product to the store catalog.</p>
+        <a href="/add-shop-items" class="btn btn-primary rounded-pill px-4">Add Product</a>
+    </div>
+    {% else %}
+    <div class="surface-card p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table modern-table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Picture</th>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Previous Price</th>
+                        <th scope="col">Current Price</th>
+                        <th scope="col">In Stock</th>
+                        <th scope="col">Flash Sale</th>
+                        <th scope="col">Date Added</th>
+                        <th scope="col" class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <th scope="row" class="text-muted">#{{ item.id }}</th>
+                        <td>
+                            <img src="{{ image_url(item.product_picture) }}" alt="{{ item.product_name }}" class="rounded-2 border bg-light p-1" style="height: 52px; width: 52px; object-fit: contain;">
+                        </td>
+                        <td class="fw-bold">
+                            <a href="/product/{{ item.id }}" class="text-dark">{{ item.product_name }}</a>
+                        </td>
+                        <td class="text-muted">GEL {{ item.previous_price }}</td>
+                        <td class="fw-bold text-primary">GEL {{ item.current_price }}</td>
+                        <td>
+                            <span class="badge rounded-pill {% if item.in_stock > 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">
+                                {{ item.in_stock }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if item.flash_sale %}
+                                <span class="badge bg-warning text-dark"><i class="fa-solid fa-bolt me-1"></i>Active</span>
+                            {% else %}
+                                <span class="badge bg-light text-secondary border">Standard</span>
+                            {% endif %}
+                        </td>
+                        <td class="small text-muted">{{ item.date_added.strftime('%Y-%m-%d') if item.date_added else '' }}</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a href="/update-item/{{ item.id }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    <i class="bi bi-pencil me-1"></i>Update
+                                </a>
+                                <a href="/delete-item/{{ item.id }}" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                    <i class="bi bi-trash3 me-1"></i>Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
 
 {% endblock %}

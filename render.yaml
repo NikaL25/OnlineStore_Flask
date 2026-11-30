@@ -1,0 +1,39 @@
+# ==============================================================================
+# Render.com Blueprint Specification for FlaskShopper
+# Uses external Neon PostgreSQL (via DATABASE_URL) and Cloudinary image storage.
+# ==============================================================================
+services:
+  - type: web
+    name: flask-shopper
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && flask db upgrade
+    startCommand: gunicorn app:app --config gunicorn.conf.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: FLASK_APP
+        value: app.py
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: INTASEND_PUBLISHABLE_KEY
+        sync: false
+      - key: INTASEND_API_TOKEN
+        sync: false
+      - key: INTASEND_TEST_MODE
+        value: "true"

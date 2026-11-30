@@ -1,85 +1,86 @@
 {% extends 'base.html' %}
 
-{% block title %} Orders {% endblock %}
+{% block title %}My Orders{% endblock %}
 
 {% block body %}
 
 <div class="container my-5">
-
     <div class="row">
         {% if orders %}
-
-        <h1 class="text-center mb-5" style="color: white;">Orders</h1>
-        <div class="col-sm-13">
-            <div class="card">
-                <div class="card-body">
-                    <!-- <h3>Orders</h3> -->
-                    {% for item in orders %}
-
-                    <div class="row">
-                        <div class="col-sm-3 text-center align-self-center">
-                            <img src="{{ item.product.product_picture }}" alt="" class="img-fluid img-thumbnail shadow-sm" height="150px" width="150px">
-                        </div>
-                        <div class="col-sm-7">
-                            
-                            <h3>{{ item.product.product_name }}</h3>
-                            <p class="mb-2 text-muted small">Quantity: {{ item.quantity }}</p>
-                            <p class="mb-2 text-muted small">Price: Ksh {{ item.price }}</p>
-                               
-                                
-                            <div class="col-sm-4">
-                                <p>Order Status: {{ item.status }}</p>
-                                {% if item.status == 'Pending' %}
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 20%;"  aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-
-                                {% elif item.status == 'Accepted' %}
-                                <div class="progress">
-                                    <div class="progress-bar bg-info" role="progressbar" style="width: 40%;"  aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-
-                                {% elif item.status == 'Out for delivery' %}
-                                <div class="progress">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 70%;"  aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-
-                                {% elif item.status == 'Delivered' %}
-                                <div class="progress">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 100%;"  aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-
-                                {% elif item.status == 'Canceled' %}
-                                <div class="progress">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 100%;"  aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                {% endif %}
-                            </div>
-
-
-                        </div>
-
-                    </div>
-                     <div>
-                    <a href="{{ url_for('admin.order_view') }}">View Orders</a>
-                </div>
-
-                    <hr class="text-muted">
-                    {% endfor %}
-                </div>
-
-
+        <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <div>
+                <h1 class="page-heading mb-1">My Orders</h1>
+                <p class="text-muted small mb-0">Track the status and delivery progress of your purchases</p>
             </div>
-
+            {% if current_user.is_authenticated and current_user.id == 1 %}
+            <a href="{{ url_for('admin.order_view') }}" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3">
+                <i class="bi bi-shield-lock me-1"></i>Admin: View All Customer Orders
+            </a>
+            {% endif %}
         </div>
 
+        <div class="col-12">
+            <div class="surface-card">
+                {% for item in orders %}
+                <div class="row align-items-center py-3 {% if not loop.last %}border-bottom{% endif %}">
+                    <div class="col-sm-2 text-center mb-3 mb-sm-0">
+                        <img src="{{ image_url(item.product.product_picture) }}" alt="{{ item.product.product_name }}" class="img-fluid rounded-3 p-2 border bg-light" style="max-height: 110px; width: 110px; object-fit: contain;">
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="small text-muted mb-1">Order #{{ item.id }} &bull; Ref: <code class="small">{{ item.payment_id }}</code></div>
+                        <h5 class="fw-bold mb-1">{{ item.product.product_name }}</h5>
+                        <div class="d-flex gap-3 text-secondary small">
+                            <span>Quantity: <strong>{{ item.quantity }}</strong></span>
+                            <span>Unit Price: <strong>GEL {{ item.price }}</strong></span>
+                            <span>Subtotal: <strong class="text-primary">GEL {{ (item.price * item.quantity) | round(2) }}</strong></span>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 mt-3 mt-sm-0">
+                        <div class="d-flex justify-content-between align-items-center mb-2 small">
+                            <span class="text-muted fw-semibold">Order Status</span>
+                            <span class="badge rounded-pill {% if item.status == 'Delivered' %}bg-success{% elif item.status == 'Canceled' %}bg-danger{% elif item.status == 'Accepted' %}bg-info text-dark{% elif item.status in ['Out for delivery', 'Out of delivery'] %}bg-warning text-dark{% else %}bg-primary{% endif %}">
+                                {{ item.status }}
+                            </span>
+                        </div>
+
+                        {% if item.status == 'Pending' %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        {% elif item.status == 'Accepted' %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        {% elif item.status in ['Out for delivery', 'Out of delivery'] %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        {% elif item.status == 'Delivered' %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        {% elif item.status == 'Canceled' %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
 
         {% else %}
-        <h1 class="text-center mb-5" style="color: white;">You have no Orders</h1>
-
+        <div class="col-12">
+            <div class="surface-card text-center py-5">
+                <i class="bi bi-box-seam display-3 text-muted mb-3 d-block"></i>
+                <h2 class="fw-bold mb-2">You Have No Orders Yet</h2>
+                <p class="text-muted mb-4">When you place an order, its status and tracking will appear here.</p>
+                <a href="/" class="btn btn-primary px-4 py-2 fw-bold rounded-pill">Start Shopping</a>
+            </div>
+        </div>
         {% endif %}
     </div>
-
 </div>
 
 {% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.product_name }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/#catalog">Catalog</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ item.product_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="surface-card p-4 p-lg-5 mb-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-md-6">
+                <div class="rounded-4 p-4 d-flex align-items-center justify-content-center" style="background: #f8fafc; min-height: 360px;">
+                    <img src="{{ image_url(item.product_picture) }}" alt="{{ item.product_name }}" class="img-fluid" style="max-height: 320px; object-fit: contain;">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {% if item.flash_sale %}
+                    <span class="badge-sale"><i class="fa-solid fa-bolt me-1"></i>Flash Sale</span>
+                    {% endif %}
+                    <span class="badge-stock {% if item.in_stock > 0 %}in-stock{% else %}out-of-stock{% endif %}">
+                        {% if item.in_stock > 0 %}In Stock ({{ item.in_stock }} Items Left){% else %}Stock: {{ item.in_stock }} Items Left{% endif %}
+                    </span>
+                </div>
+
+                <h1 class="fw-extrabold mb-3" style="font-weight: 800; font-size: 2rem;">{{ item.product_name }}</h1>
+
+                <div class="d-flex align-items-baseline gap-3 mb-4">
+                    <span class="fs-2 fw-bold text-primary">GEL {{ item.current_price }}</span>
+                    {% if item.previous_price %}
+                    <span class="fs-5 text-muted text-decoration-line-through">GEL {{ item.previous_price }}</span>
+                    {% endif %}
+                    {% if item.previous_price and item.previous_price > item.current_price %}
+                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">
+                        Save GEL {{ (item.previous_price - item.current_price) | round(2) }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <p class="text-secondary mb-4">
+                    Original device with official manufacturer warranty, fast shipping, and quality verification prior to dispatch.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    {% if current_user.is_authenticated and current_user.id == 1 %}
+                    <a href="/update-item/{{ item.id }}" class="btn btn-primary btn-lg px-4 fw-bold">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Product
+                    </a>
+                    {% else %}
+                    <a href="/add-to-cart/{{ item.id }}" class="btn btn-primary btn-lg px-5 fw-bold">
+                        <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+                    </a>
+                    {% endif %}
+                    <a href="/" class="btn btn-outline-secondary btn-lg px-4">
+                        Back to Catalog
+                    </a>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="row g-3 small text-secondary">
+                    <div class="col-sm-6 d-flex align-items-center gap-2">
+                        <i class="bi bi-truck text-primary fs-5"></i>
+                        <span>Standard shipping: GEL 200</span>
+                    </div>
+                    <div class="col-sm-6 d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-check text-primary fs-5"></i>
+                        <span>12-Month official warranty</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if related_items %}
+    <section>
+        <div class="section-header">
+            <h3 class="section-title fs-4">Other Products You May Like</h3>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for rel in related_items %}
+            <div class="col">
+                <div class="card product-card">
+                    <a href="/product/{{ rel.id }}" class="product-img-wrapper" style="height: 180px;">
+                        <img src="{{ image_url(rel.product_picture) }}" alt="{{ rel.product_name }}">
+                    </a>
+                    <div class="card-body product-card-body">
+                        <h6 class="product-title"><a href="/product/{{ rel.id }}">{{ rel.product_name }}</a></h6>
+                        <div class="product-price-row">
+                            <span class="price-current">GEL {{ rel.current_price }}</span>
+                            <span class="price-previous">GEL {{ rel.previous_price }}</span>
+                        </div>
+                        <div class="product-card-actions">
+                            <a href="/add-to-cart/{{ rel.id }}" class="btn-add-cart">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

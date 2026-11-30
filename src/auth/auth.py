@@ -1,20 +1,19 @@
-from flask import Blueprint, render_template, request, flash, redirect
-from flask_login import login_user, login_required, logout_user
+from flask import Blueprint, render_template, flash, redirect
+from flask_login import login_user, login_required, logout_user, current_user
 
 from src.forms.forms import LoginForm, SignUpForm, PasswordChangeForm
 from src.models.models import Customer
 from src import db
 
-
 auth = Blueprint('auth', __name__)
 
 
-@auth.route('/sign-up' ,methods=['GET', 'POST'])
+@auth.route('/sign-up', methods=['GET', 'POST'])
 def sign_up():
     form = SignUpForm()
     if form.validate_on_submit():
-        email= form.email.data
-        username = form.username.data
+        email = form.email.data.strip()
+        username = form.username.data.strip()
         password1 = form.password1.data
         password2 = form.password2.data
 
@@ -30,24 +29,26 @@ def sign_up():
                 flash("Account Created Successfully")
                 return redirect('/login')
             except Exception as e:
+                db.session.rollback()
                 print(e)
-                flash("Account Not Created!, Email Already Exist")
+                flash("Account Not Created! Email Already Exists")
 
             form.email.data = ''
             form.username.data = ''
             form.password1.data = ''
             form.password2.data = ''
-
+        else:
+            flash("Passwords do not match!")
 
     return render_template('signup.html', form=form)
 
 
-@auth.route('/login' , methods=['GET', 'POST'])
+@auth.route('/login', methods=['GET', 'POST'])
 def login():
     form = LoginForm()
     if form.validate_on_submit():
-        email= form.email.data
-        password =form.password.data
+        email = form.email.data.strip()
+        password = form.password.data
 
         customer = Customer.query.filter_by(email=email).first()
 
@@ -57,13 +58,12 @@ def login():
                 return redirect('/')
             else:
                 flash("Incorrect Email or Password")
-
         else:
-            flash('Account does not Exists please Sign Up')
+            flash('Account does not Exist, please Sign Up')
     return render_template('login.html', form=form)
 
 
-@auth.route('logout', methods=['GET', 'POST'])
+@auth.route('/logout', methods=['GET', 'POST'])
 @login_required
 def log_out():
     logout_user()
@@ -73,19 +73,26 @@ def log_out():
 @auth.route('/profile/<int:customer_id>')
 @login_required
 def profile(customer_id):
-    print('Customer ID:', customer_id)
-    customer = Customer.query.get(customer_id)
-    print('Customer ID:', customer_id)
+    if current_user.id != customer_id and current_user.id != 1:
+        return render_template('404.html'), 404
+    customer = db.session.get(Customer, customer_id)
+    if not customer:
+        return render_template('404.html'), 404
     return render_template('profile.html', customer=customer)
 
 
-@auth.route('/change-password/<int:customer_id>', methods =['GET', 'POST'])
+@auth.route('/change-password/<int:customer_id>', methods=['GET', 'POST'])
 @login_required
 def change_password(customer_id):
+    if current_user.id != customer_id and current_user.id != 1:
+        return render_template('404.html'), 404
     form = PasswordChangeForm()
-    customer = Customer.query.get(customer_id)
+    customer = db.session.get(Customer, customer_id)
+    if not customer:
+        return render_template('404.html'), 404
+
     if form.validate_on_submit():
-        current_password= form.current_password.data
+        current_password = form.current_password.data
         new_password = form.new_password.data
         confirm_new_password = form.confirm_new_password.data
 
@@ -94,9 +101,9 @@ def change_password(customer_id):
                 customer.password = confirm_new_password
                 db.session.commit()
                 flash("Password Updated Successfully")
-                return redirect(f'f/profile/{customer_id}')
+                return redirect(f'/profile/{customer_id}')
             else:
-                flash('New Password do not match!')
+                flash('New Passwords do not match!')
         else:
             flash("Current Password is Incorrect")
-    return render_template('change_password.html', form=form)
+    return render_template('change_password.html', form=form, customer=customer)

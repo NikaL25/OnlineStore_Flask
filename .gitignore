@@ -1,0 +1,22 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.neon
+
+# Python virtual environment and bytecode
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database backups & local SQLite overrides
+instance/*.backup
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

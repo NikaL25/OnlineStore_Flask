@@ -1,28 +1,38 @@
 {% extends 'base.html' %}
 
-{% block title %} Update Order {% endblock %}
-
+{% block title %}Admin — Update Order Status{% endblock %}
 
 {% block body %}
 
-<table class="table table-dark table-hover">
-    <thead>
-        <tr>
-            <th scope="col">Order Status</th>
-            <th scope="col">Order Status</th>
-        </tr>
-    </thead>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="surface-card p-4">
+                <h3 class="fw-bold mb-1">Update Order Status</h3>
+                <p class="text-muted small mb-4">
+                    {% if order is defined and order %}
+                        Order #{{ order.id }} &bull; {{ order.product.product_name }}
+                    {% else %}
+                        Select the new fulfillment status for this order
+                    {% endif %}
+                </p>
 
-    <tbody>
-        <tr>
-            <form action="" method="POST" enctype="multipart/form-data">
-                {{ form.hidden_tag() }}
+                <form action="" method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
 
-                <td>{{ form.order_status }}</td>
-                <td>{{ form.update() }}</td>
-            </form>
-        </tr>
-    </tbody>
-</table>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Order Status</label>
+                        {{ form.order_status(class="form-select form-select-lg") }}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        {{ form.update(class="btn btn-primary btn-lg fw-bold") }}
+                        <a href="/view-orders" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}
