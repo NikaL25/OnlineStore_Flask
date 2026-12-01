@@ -6,7 +6,7 @@ A modern, production-ready e-commerce web application built with **Flask 3.1**, 
 
 ## Live Demo
 
-- **Production Live Demo (Render)**: [https://flask-shopper.onrender.com/](https://your-render-demo-url.onrender.com) 
+- **Production Live Demo (Render)**: [https://flask-shopper.onrender.com/](https://flask-shopper.onrender.com/) 
 - **Health Check Endpoint**: `https://flask-shopper.onrender.com/health`
 
 ---
